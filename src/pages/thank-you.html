@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <% for(var i=0; i < htmlWebpackPlugin.files.css.length; i++) {%>
+    <link type="text/css" rel="stylesheet" href="<%= htmlWebpackPlugin.files.css[i] %>">
+  <% } %>
+  <link rel="icon" href="<%= require('../favicon.png') %>">
+  <title>FGA Home</title>
+</head>
+<body>
+
+  <!-- uses a specific "template" resourceQuery (webpack config) which will load a file like a esModule by default, hence ".default" -->
+  <%= require('../partials/header.html?template').default %>
+
+  <div class="content-wrapper">
+    <div class="content-wrapper__column content-middle">
+      <section class="page-welcome-title thank-you">
+        <h1 class="page-welcome-title__heading-md"><span class="text-red">Thank You!</span><br>Your registration data is received.</h1>
+        <hr class="help-box__seperator">
+        <p class="page-welcome-title__paragraph narrow text-xs">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- uses a specific "template" resourceQuery (webpack config) which will load a file like a esModule by default, hence ".default" -->
+  <%= require('../partials/footer.html?template').default %>
+  
+</body>
+</html>

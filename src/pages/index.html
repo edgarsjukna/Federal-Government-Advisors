@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <% for(var i=0; i < htmlWebpackPlugin.files.css.length; i++) {%>
+    <link type="text/css" rel="stylesheet" href="<%= htmlWebpackPlugin.files.css[i] %>">
+  <% } %>
+  <link rel="icon" href="<%= require('../favicon.png') %>">
+  <title>FGA Home</title>
+</head>
+<body>
+
+  <!-- uses a specific "template" resourceQuery (webpack config) which will load a file like a esModule by default, hence ".default" -->
+  <%= require('../partials/header.html?template').default %>
+
+  <div class="content-wrapper">
+    <div class="content-wrapper__column">
+
+      <section class="page-welcome-title">
+        <h1 class="page-welcome-title__heading">
+          <span class="page-welcome-title__heading-alt-sm">Register or Renew your</span>
+          <span class="page-welcome-title__heading-lg">SAM.gov Registration</span>
+        </h1>
+        <p class="page-welcome-title__paragraph narrow text-xs">A SAM registration is required for any entity to bid on and get paid for federal contracts or to receive federal funds. These include for profit businesses, nonprofits, government contractors, government subcontractors, state governments, and local municipalities.</p>
+      </section>
+
+      <section class="reg-choices">
+        <div class="reg-choices__new">
+          <img class="reg-choices__image" src=<%=require("../img/new.svg")%> alt="Start a New SAM.gov Registration">
+          <h2 class="reg-choices__name">Start a New<br>SAM.gov Registration</h2>
+          <p class="reg-choices__paragraph">Start a new System for Award Management (SAM) Registration in order to work as a federal contractor or receive business or nonprofit grants. Once approved, your SAM Registration will be valid for one year.</p>
+          <a href="#" class="reg-choices__button">New Registration</a>
+        </div>
+        <div class="reg-choices__renew">
+          <img class="reg-choices__image" src=<%=require("../img/renew.svg")%> alt="SAM.gov Registration">
+          <h2 class="reg-choices__name">Renew a<br>SAM.gov Registration</h2>
+          <p class="reg-choices__paragraph">A System for Award Management (SAM) Registration must be renewed each year to remain active and compliant. USFCR recommends renewing 90 days prior to the SAM expiration date to avoid service interruptions and penalties.</p>
+          <a href="#" class="reg-choices__button">Renew Registration</a>
+        </div>
+      </section>
+
+      <section class="help-box">
+        <h2 class="help-box__heading">Federal Government Advisors Are Here to Help!</h2>
+        <hr class="help-box__seperator">
+        <p class="help-box__paragraph">Let us know if you have any questions or would like our assistance with federal registrations and contracting.</p>
+      </section>
+      
+      <section class="contact-us">
+        <h1 class="contact-us__heading">Contact Us</h1>
+        <form class="wpcf7-form init" >
+          <p>
+            <label class="contact-form__label"> First Name<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>
+              Last Name<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>Phone Number<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="tel">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>
+              E-mail<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="email" class="wpcf7-not-valid">
+                <span class="wpcf7-not-valid-tip">Please fill out this field.</span>
+              </span>
+            </label>
+          </p>
+          <div class="full-row">
+            <label>Message<br>
+              <span class="wpcf7-form-control-wrap" data-name="your-message">
+                <textarea class="wpcf7-not-valid" aria-required="true" aria-invalid="false"></textarea>
+                <span class="wpcf7-not-valid-tip">Please fill out this field.</span>
+              </span>
+            </label>
+          </div>
+          <div class="full-row">
+            <input type="submit" value="Submit" class="wpcf7-form-control has-spinner wpcf7-submit"><span class="wpcf7-spinner"></span>
+          </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- uses a specific "template" resourceQuery (webpack config) which will load a file like a esModule by default, hence ".default" -->
+  <%= require('../partials/footer.html?template').default %>
+
+</body>
+</html>

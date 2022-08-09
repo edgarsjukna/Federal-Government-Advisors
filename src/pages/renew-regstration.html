@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <% for(var i=0; i < htmlWebpackPlugin.files.css.length; i++) {%>
+    <link type="text/css" rel="stylesheet" href="<%= htmlWebpackPlugin.files.css[i] %>">
+  <% } %>
+  <link rel="icon" href="<%= require('../favicon.png') %>">
+  <title>FGA Home</title>
+</head>
+<body>
+
+  <!-- uses a specific "template" resourceQuery (webpack config) which will load a file like a esModule by default, hence ".default" -->
+  <%= require('../partials/header.html?template').default %>
+
+  <div class="content-wrapper">
+    <div class="content-wrapper__column">
+      
+      <section class="page-welcome-title">
+        <h1 class="page-welcome-title__heading-md">Renew your SAM Registration</h1>
+        <hr class="help-box__seperator">
+        <p class="page-welcome-title__paragraph text-md bold">Locate Your Existing Business Registration</p>
+        <p class="page-welcome-title__paragraph narrow">Please locate your business or entity by entering your business or entity name, CAGE Code, or DUNS number and clicking the Search button.</p>
+      </section>
+
+      <section class="sam-search">
+        
+        <p class="contact-form__placeholder">Search by business name, CAGE Code or DUNS #</p>
+
+        <form class="wpcf7-form">
+          <div class="full-row">
+            <input placeholder="Search by business name, CAGE Code or DUNS #" class="contact-form__input" type="text" id="fname" name="fname">
+            <input class="wpcf7-submit inner" type="submit" value="Submit">
+          </div>
+        </form> 
+
+        <table class="sam-search__table">
+          <thead class="sam-search__thead">
+              <tr class="sam-search__tr">
+                  <th class="sam-search__th">Status</th>
+                  <th class="sam-search__th">Business Name</th>
+                  <th class="sam-search__th">CAGE</th>
+                  <th class="sam-search__th">DUNS</th>
+                  <th class="sam-search__th"></th>
+              </tr>
+          </thead>
+          <tbody class="sam-search__tbody">
+            <tr class="sam-search__tr clickable-row" onclick="window.location='#';">
+                <td class="sam-search__td">
+                  <span class="mob-status">Status:</span>
+                  <span class="status__active">Active</span>
+                </td>
+                <td class="sam-search__td full-with">
+                  <span class="mob-status">Business Name:</span>
+                  Mint
+                </td>
+                <td class="sam-search__td">
+                  <span class="mob-status">CAGE:</span>
+                  6R7Y7
+                </td>
+                <td class="sam-search__td">
+                  <span class="mob-status">DUNS:</span>
+                  061263135
+                </td>
+                <td class="sam-search__td result-arrow">
+                  <div class="result-arrow__img"></div>
+                </td>
+            </tr>
+            <tr class="sam-search__tr clickable-row" onclick="window.location='#';">
+                <td class="sam-search__td">
+                  <span class="mob-status">Status:</span>
+                  <span class="status__expiring">Expiring</span>
+                </td>
+                <td class="sam-search__td full-with">
+                  <span class="mob-status">Business Name:</span>
+                  The Chocolate Mint Foundation Chocolate 
+                </td>
+                <td class="sam-search__td">
+                  <span class="mob-status">CAGE:</span>
+                  6R7Y7
+                </td>
+                <td class="sam-search__td">
+                  <span class="mob-status">DUNS:</span>
+                  061263135
+                </td>
+                <td class="sam-search__td result-arrow">
+                  <div class="result-arrow__img"></div>
+                </td>
+            </tr>
+            <tr class="sam-search__tr clickable-row" onclick="window.location='#';">
+                <td class="sam-search__td">
+                  <span class="mob-status">Status:</span>
+                  <span class="status__expired">Expired</span>
+                </td>
+                <td class="sam-search__td full-with">
+                  <span class="mob-status">Business Name:</span>
+                  Mint Foundation Chocolate Mint Foundation Chocolate Mint Management Co., L.p 
+                </td>
+                <td class="sam-search__td">
+                  <span class="mob-status">CAGE:</span>
+                  6R7Y7
+                </td>
+                <td class="sam-search__td">
+                  <span class="mob-status">DUNS:</span>
+                  061263135
+                </td>
+                <td class="sam-search__td result-arrow">
+                  <div class="result-arrow__img"></div>
+                </td>
+            </tr>
+            <tr class="sam-search__tr clickable-row" onclick="window.location='#';">
+                <td class="sam-search__td">
+                  <span class="mob-status">Status:</span>
+                  <span class="status__expired">Expired</span>
+                </td>
+                <td class="sam-search__td full-with">
+                  <span class="mob-status">Business Name:</span>
+                  Mint Foundation Chocolate 
+                </td>
+                <td class="sam-search__td">
+                  <span class="mob-status">CAGE:</span>
+                  6R7Y7
+                </td>
+                <td class="sam-search__td">
+                  <span class="mob-status">DUNS:</span>
+                  061263135
+                </td>
+                <td class="sam-search__td result-arrow">
+                  <div class="result-arrow__img"></div>
+                </td>
+            </tr>
+            <tr class="sam-search__tr clickable-row" data-href='#1'>
+                <td class="sam-search__td">
+                  <span class="mob-status">Status:</span>
+                  <span class="status__expired">Expired</span>
+                </td>
+                <td class="sam-search__td full-with">
+                  <span class="mob-status">Business Name:</span>
+                  Mint Foundation Chocolate Mint Management Co., L.p 
+                </td>
+                <td class="sam-search__td">
+                  <span class="mob-status">CAGE:</span>
+                  6R7Y7
+                </td>
+                <td class="sam-search__td">
+                  <span class="mob-status">DUNS:</span>
+                  061263135
+                </td>
+                <td class="sam-search__td result-arrow">
+                  <div class="result-arrow__img"></div>
+                </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="button-wrapper">
+          <a href="#" class="button--outline">Not you? Click to continue</a>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+  <!-- uses a specific "template" resourceQuery (webpack config) which will load a file like a esModule by default, hence ".default" -->
+  <%= require('../partials/footer.html?template').default %>
+
+</body>
+</html>

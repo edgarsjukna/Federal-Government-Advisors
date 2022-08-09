@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <% for(var i=0; i < htmlWebpackPlugin.files.css.length; i++) {%>
+    <link type="text/css" rel="stylesheet" href="<%= htmlWebpackPlugin.files.css[i] %>">
+  <% } %>
+  <link rel="icon" href="<%= require('../favicon.png') %>">
+  <title>FGA Home</title>
+</head>
+<body>
+
+  <!-- uses a specific "template" resourceQuery (webpack config) which will load a file like a esModule by default, hence ".default" -->
+  <%= require('../partials/header.html?template').default %>
+
+
+  <div class="content-wrapper">
+    <div class="content-wrapper__column">
+      
+      <section class="page-welcome-title">
+        <h1 class="page-welcome-title__heading-md">Continue Your SAM Registration</h1>
+        <hr class="help-box__seperator">
+        <p class="page-welcome-title__paragraph">Please complete the business or nonprofit entity information below. </p>
+      </section>
+
+      <section class="register-now">
+        <form class="wpcf7-form init" >
+          <p>
+            <label class="contact-form__label">First Name<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>
+              Last Name<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>Phone Number<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="tel">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>
+              E-mail<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="email">
+              </span>
+            </label>
+          </p>
+
+          <div class="full-row">
+            <h2 class="heading-second">Business Registration Information</h2>
+          </div>
+          
+          <div class="full-row">
+            <p>
+              <label class="contact-form__label">Business Or Nonprofit Name<br>
+                <span class="wpcf7-form-control-wrap">
+                  <input type="text">
+                </span>
+              </label>
+            </p>
+          </div>
+
+          <p>
+            <label class="contact-form__label">UEI ID# (If Known) <br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+          
+          <p>
+            <label class="contact-form__label">Cage Code (If Known)<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+
+          <p>
+            <label class="contact-form__label">Business Street Address<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+          
+          <p>
+            <label class="contact-form__label">FApt, suite, etc.<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+
+          <p>
+            <label class="contact-form__label">City<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+          
+          <p>
+            <label class="contact-form__label">Country<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+
+          <p>
+            <label class="contact-form__label">State<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+          
+          <p>
+            <label class="contact-form__label">Postcode/Zip<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+
+          <div class="full-row">
+            <input type="submit" value="Continue" class="wpcf7-form-control has-spinner wpcf7-submit"><span class="wpcf7-spinner"></span>
+            <p class="register-now-assistance__paragraph">A Case Manager will process this registration with your assistance.</p>
+        </div>
+
+          
+      </section>
+    </div>
+  </div>
+
+  <!-- uses a specific "template" resourceQuery (webpack config) which will load a file like a esModule by default, hence ".default" -->
+  <%= require('../partials/footer.html?template').default %>
+
+</body>
+</html>

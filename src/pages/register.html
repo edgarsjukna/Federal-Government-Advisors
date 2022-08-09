@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <% for(var i=0; i < htmlWebpackPlugin.files.css.length; i++) {%>
+    <link type="text/css" rel="stylesheet" href="<%= htmlWebpackPlugin.files.css[i] %>">
+  <% } %>
+  <link rel="icon" href="<%= require('../favicon.png') %>">
+  <title>FGA Home</title>
+</head>
+<body>
+
+  <!-- uses a specific "template" resourceQuery (webpack config) which will load a file like a esModule by default, hence ".default" -->
+  <%= require('../partials/header.html?template').default %>
+
+  <div class="content-wrapper">
+    <div class="content-wrapper__column">
+      <section class="page-welcome-title thank-you">
+        <h1 class="page-welcome-title__heading-md">Payment Checkout</h1>
+        <hr class="help-box__seperator">
+        <p class="page-welcome-title__paragraph">After checkout, a Case Manager will be assigned and begin working on your registration. </p>
+      </section>
+
+      <section class="payment-checkout">
+        <h2 class="heading-second">Order summary</h2>
+        <ul class="payment-checkout__ul">
+          <li class="payment-checkout__li">
+            <img class="payment-checkout__img" src=<%=require("../img/trust.svg")%> alt="img">
+            <span class="payment-checkout__descr-wrapper">
+              <div class="payment-checkout__descr">
+                <p>System for Award Management Registration</p>
+                <p>sdfgsdf</p>
+              </div>
+              <div class="payment-checkout__price">
+                $599
+              </div>
+            </span>
+          </li>
+          <li class="payment-checkout__li">
+            <img class="payment-checkout__img" src=<%=require("../img/google.svg")%> alt="img">
+            <span class="payment-checkout__descr-wrapper">
+              <div class="payment-checkout__descr">
+                <p>System for Award Management Registration</p>
+                <p>sdfgsdf</p>
+              </div>
+              <div class="payment-checkout__price">
+                $599
+              </div>
+            </span>
+          </li>
+        </ul>
+
+        <div class="total-box">
+            <a class="total-box__help-link" href="#">Need Help? Call a Specialist</a>
+          <div class="total-box__wrapper">
+            <a class="total-box__program-id" href="#">Enter Program ID</a>
+            <div class="total-box__total">Total:<span>$599</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="register-page">
+        <h2 class="heading-second">Biling address</h2>
+        
+        <label class="input-wrapper">
+          <input type="checkbox" checked="checked">
+          <span class="checkmark">My billing and business information are the same. </span>
+        </label>
+
+        <form class="wpcf7-form init" >
+          <p>
+            <label class="contact-form__label">First Name
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>
+              Last Name
+              <span class="wpcf7-form-control-wrap">
+                <input type="text" nam>
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>Phone Number
+              <span class="wpcf7-form-control-wrap">
+                <input type="tel" class="wpcf7-form-control wpcf7-text wpcf7-tel wpcf7-validates-as-required wpcf7-validates-as-tel">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>
+              E-mail
+              <span class="wpcf7-form-control-wrap">
+                <input type="email">
+              </span>
+            </label>
+          </p>
+
+          
+          <p>
+            <label>
+              Street address
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>
+              Apt, suite, etc. 
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>
+              City
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>
+              State
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>
+              Country
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>
+              Postal Code/ZIP
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+
+          <div class="full-row">
+            <h2 class="heading-second">Payment method</h2>
+          </div>
+          
+          <div class="full-row">
+            <p>
+              <label class="contact-form__label">Card Number
+                <span class="wpcf7-form-control-wrap">
+                  <input type="text">
+                </span>
+              </label>
+            </p>
+          </div>
+
+          <p>
+            <label class="contact-form__label">Card Holder
+              <span class="wpcf7-form-control-wrap">
+                <input type="text">
+              </span>
+            </label>
+          </p>
+
+          <div class="split-row">
+            <p>
+              <label class="contact-form__label">EXP
+                <span class="wpcf7-form-control-wrap">
+                  <input type="text">
+                </span>
+              </label>
+            </p>
+
+            <p>
+              <label class="contact-form__label">CVC
+                <span class="wpcf7-form-control-wrap">
+                  <input type="text">
+                </span>
+              </label>
+            </p>
+          </div>
+
+          <div class="full-row">
+            
+            <p class="register-page__p">I authorize US Federal Contractor Registration, a third party registration firm, to bill this credit card $599 for US Federal Contractor Registration to complete this SAM registration. I understand that registration-processing fees are non-refundable after 48 hours. </p>
+        
+            <label class="input-wrapper">
+              <input type="checkbox" checked="checked">
+              <span class="checkmark">I agree to the Terms and Conditions </span>
+            </label>
+
+            <input type="submit" value="Submit Registration" class="wpcf7-form-control has-spinner wpcf7-submit"><span class="wpcf7-spinner"></span>
+        </div>
+  
+      </section>
+
+    </div>
+  </div>
+
+  <!-- uses a specific "template" resourceQuery (webpack config) which will load a file like a esModule by default, hence ".default" -->
+  <%= require('../partials/footer.html?template').default %>
+  
+</body>
+</html>

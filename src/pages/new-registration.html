@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <% for(var i=0; i < htmlWebpackPlugin.files.css.length; i++) {%>
+    <link type="text/css" rel="stylesheet" href="<%= htmlWebpackPlugin.files.css[i] %>">
+  <% } %>
+  <link rel="icon" href="<%= require('../favicon.png') %>">
+  <title>FGA Home</title>
+</head>
+<body>
+
+  <!-- uses a specific "template" resourceQuery (webpack config) which will load a file like a esModule by default, hence ".default" -->
+  <%= require('../partials/header.html?template').default %>
+
+  <div class="content-wrapper">
+    <div class="content-wrapper__column">
+      
+      <section class="page-welcome-title">
+        <h1 class="page-welcome-title__heading-md">Start a New SAM Registration</h1>
+        <hr class="help-box__seperator">
+        <p class="page-welcome-title__paragraph">Complete a System for Award Management (SAM) registration as a business for federal contracting or grants, or nonprofit entity for grants. Your SAM registration will be valid for one year from the date the registration is complete.</p>
+        <p class="page-welcome-title__paragraph">A SAM registration must be renewed each year to remain active and compliant. USFCR recommends renewing 90 days prior to the SAM expiration date. If you are renewing an existing SAM registration, please <a href="#">click here</a>.</p>
+      </section>
+
+      <section class="new-registration">
+        <form class="wpcf7-form init" >
+          <p>
+            <label>First Name<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text"class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>Last Name<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>Business Name (Entity)<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text" class="wpcf7-form-control wpcf7-text wpcf7-tel wpcf7-validates-as-required wpcf7-validates-as-tel">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>E-mail<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="email" class="wpcf7-not-valid wpcf7-form-control wpcf7-text wpcf7-email wpcf7-validates-as-required wpcf7-validates-as-email">
+                <span class="wpcf7-not-valid-tip">Please fill out this field.</span>
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>Phone number<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="tel" class="wpcf7-form-control wpcf7-text wpcf7-email wpcf7-validates-as-required wpcf7-validates-as-email">
+              </span>
+            </label>
+          </p>
+          <p>
+            <label>Why are you starting a new SAM registration today? *<br>
+              <span class="wpcf7-form-control-wrap">
+                <input type="text" class="wpcf7-form-control wpcf7-text wpcf7-email wpcf7-validates-as-required wpcf7-validates-as-email">
+              </span>
+            </label>
+          </p>
+          <div class="full-row">
+            <input type="submit" value="Submit" class="wpcf7-form-control has-spinner wpcf7-submit"><span class="wpcf7-spinner"></span>
+          </div>
+      </section>
+
+      <section class="help-box">
+        <h2 class="help-box__heading text-sm">Federal Government Advisors Are Here to Help!</h2>
+        <hr class="help-box__seperator">
+        <p class="help-box__paragraph">If you have any questions or would like assistance with federal registrations and contracting, call USFCR at (877) 252-2700, Monday-Friday, 9:00 AM – 5:00 PM ET. Our federal registrations and contracting experts are here to help.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- uses a specific "template" resourceQuery (webpack config) which will load a file like a esModule by default, hence ".default" -->
+  <%= require('../partials/footer.html?template').default %>
+  
+</body>
+</html>
+
+<!-- 
+<script>
+  jQuery(document).ready(function($) {
+    $(".clickable-row").click(function() {
+        window.location = $(this).data("href");
+    });
+});
+</script> -->
